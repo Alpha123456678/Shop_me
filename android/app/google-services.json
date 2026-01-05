@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1096363368845",
+    "project_id": "shophop-d2df8",
+    "storage_bucket": "shophop-d2df8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1096363368845:android:de8b1d75ba79a2905f9dc4",
+        "android_client_info": {
+          "package_name": "com.example.shop_me"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDZ1zheCMZkxhmarP6008askAZr3YOXYoQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
