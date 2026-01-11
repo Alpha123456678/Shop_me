@@ -14,29 +14,33 @@ class StripeService {
   static String apiBase = 'https://api.stripe.com/v1';
   static String paymentApiUrl = '${StripeService.apiBase}/payment_intents';
   static Uri paymentApiUri = Uri.parse(paymentApiUrl);
- 
 
-
+  ////add the secret key here
 
   static Map<String, String> headers = {
     'Authorization': 'Bearer ',
-    'Content-type': 'application/x-www-form-urlencoded'
+    'Content-type': 'application/x-www-form-urlencoded',
   };
 
   static init() {
-    StripePayment.setOptions(StripeOptions(
+    StripePayment.setOptions(
+      StripeOptions(
         publishableKey:
             'pk_test_51IybLKAW5XQBJRRQZdW4WIxaX6g23LLvG9kZCiiSWEurPy2WvS0r7IZ9iNzoI9Er75BQT2oF4UBS7XXbM9DMlEui00t2kuCkyn',
         merchantId: 'test',
-        androidPayMode: 'test'));
+        androidPayMode: 'test',
+      ),
+    );
   }
 
-  static Future createPaymentIntent(
-      String amount, String currency) async {
+  static Future createPaymentIntent(String amount, String currency) async {
     try {
       Map<String, dynamic> body = {"amount": amount, "currency": currency};
-      var response =
-          await http.post(paymentApiUri, headers: headers, body: body);
+      var response = await http.post(
+        paymentApiUri,
+        headers: headers,
+        body: body,
+      );
       return jsonDecode(response.body);
     } catch (error) {
       print('error occured in the payment intent $error ');
@@ -44,28 +48,42 @@ class StripeService {
     return null;
   }
 
-  static Future<StripeTransactionResponse> payWithNewCard(
-      {required String amount, required String currency}) async {
+  static Future<StripeTransactionResponse> payWithNewCard({
+    required String amount,
+    required String currency,
+  }) async {
     try {
       var paymentMethod = await StripePayment.paymentRequestWithCardForm(
-          CardFormPaymentRequest());
-      var paymentIntent =
-          await StripeService.createPaymentIntent(amount, currency);
-      var response = await StripePayment.confirmPaymentIntent(PaymentIntent(
+        CardFormPaymentRequest(),
+      );
+      var paymentIntent = await StripeService.createPaymentIntent(
+        amount,
+        currency,
+      );
+      var response = await StripePayment.confirmPaymentIntent(
+        PaymentIntent(
           clientSecret: paymentIntent['client_secret'],
-          paymentMethodId: paymentMethod.id));
+          paymentMethodId: paymentMethod.id,
+        ),
+      );
       if (response.status == 'succeeded') {
         return StripeTransactionResponse(
-            message: 'Transaction successful', success: true);
+          message: 'Transaction successful',
+          success: true,
+        );
       } else {
         return StripeTransactionResponse(
-            message: 'Transaction failed', success: false);
+          message: 'Transaction failed',
+          success: false,
+        );
       }
     } on PlatformException catch (error) {
       return StripeService.getPlatformExceptionErrorResult(error);
     } catch (error) {
       return StripeTransactionResponse(
-          message: 'Transaction failed : $error', success: false);
+        message: 'Transaction failed : $error',
+        success: false,
+      );
     }
   }
 
