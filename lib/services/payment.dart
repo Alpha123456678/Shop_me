@@ -14,11 +14,11 @@ class StripeService {
   static String apiBase = 'https://api.stripe.com/v1';
   static String paymentApiUrl = '${StripeService.apiBase}/payment_intents';
   static Uri paymentApiUri = Uri.parse(paymentApiUrl);
-  static String secret =
-      'sk_test_51IybLKAW5XQBJRRQle5jA6kFuQVujWfugyTsnkedVjWB7bRtTSGKQ6l7SO4QLgvg7RgJY07uILVutwTXE70G9yYC00N1RtFB51';
+ 
+
 
   static Map<String, String> headers = {
-    'Authorization': 'Bearer ${StripeService.secret}',
+    'Authorization': 'Bearer ',
     'Content-type': 'application/x-www-form-urlencoded'
   };
 
